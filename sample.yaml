@@ -1,0 +1,8 @@
+sample:
+  name: DM9058 Ethernet DHCP + Ping
+  description: >
+    使用 DM9058 SPI 乙太網路模組，透過 DHCP 取得 IP，
+    並能回應 ping。
+
+platforms:
+  - rpi_pico

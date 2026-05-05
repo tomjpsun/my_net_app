@@ -1,0 +1,3 @@
+mainmenu "my_net_app configuration"
+
+source "Kconfig.zephyr"

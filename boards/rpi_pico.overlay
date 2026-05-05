@@ -1,0 +1,36 @@
+&pinctrl {
+	spi0_dm9058: spi0_dm9058 {
+		group1 {
+			pinmux = <SPI0_SCK_P18>,
+			         <SPI0_TX_P19>,
+			         <SPI0_RX_P16>;
+		};
+	};
+};
+
+&spi0 {
+	status = "okay";
+	pinctrl-0 = <&spi0_dm9058>;
+	pinctrl-names = "default";
+	cs-gpios = <&gpio0 17 GPIO_ACTIVE_LOW>;
+
+	dm9051: dm9051@0 {
+		compatible = "davicom,dm9051";
+		reg = <0>;
+		spi-max-frequency = <20000000>;
+		int-gpios = <&gpio0 20 GPIO_ACTIVE_LOW>;
+		local-mac-address = [00 60 6E E2 87 B1];
+	};
+};
+
+/ {
+	chosen {
+		zephyr,console = &cdc_acm_uart0;
+	};
+};
+
+&zephyr_udc0 {
+	cdc_acm_uart0: cdc_acm_uart0 {
+		compatible = "zephyr,cdc-acm-uart";
+	};
+};
