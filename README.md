@@ -3,6 +3,8 @@
 * Build
 在 zephyrproject 目錄下執行
 ```
+	unset ZEPHYR_BASE   # 若 workspace 位於 symlink 路徑下（如 ~/work -> /mnt/...），
+	                    # activate 設定的 ZEPHYR_BASE 會讓 linker snippet 路徑錯亂
 	west build -b rpi_pico my_net_app
 ```
 
