@@ -5,4 +5,5 @@ project(my_net_app)
 
 target_sources(app PRIVATE
     src/main.c
+    src/modbus_tcp_slave.c
 )
