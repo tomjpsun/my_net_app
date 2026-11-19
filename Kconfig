@@ -1,3 +1,13 @@
 mainmenu "my_net_app configuration"
 
+config MB_TCP_SLAVE_PORT
+	int "Modbus TCP slave listen port"
+	default 502
+	range 1 65535
+
+config MB_TCP_SLAVE_UNIT
+	int "Modbus TCP slave unit ID"
+	default 1
+	range 1 247
+
 source "Kconfig.zephyr"

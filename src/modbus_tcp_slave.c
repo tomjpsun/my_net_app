@@ -29,8 +29,6 @@
 
 LOG_MODULE_REGISTER(modbus_tcp_slave, LOG_LEVEL_INF);
 
-#define MB_PORT_DEFAULT		502
-#define MB_UNIT_DEFAULT		1
 #define MB_PTP_REG_OFFSET	200	/* 40200 */
 #define MB_PTP_REG_COUNT	42	/* 40200..40241 */
 #define MB_SYNC_REG_OFFSET	208	/* 40208 */
@@ -49,8 +47,8 @@ LOG_MODULE_REGISTER(modbus_tcp_slave, LOG_LEVEL_INF);
 
 static uint16_t ptp_regs[MB_PTP_REG_COUNT];
 static uint16_t cmd_regs[MB_CMD_REG_COUNT];
-static uint8_t unit_id = MB_UNIT_DEFAULT;
-static uint16_t listen_port = MB_PORT_DEFAULT;
+static uint8_t unit_id = CONFIG_MB_TCP_SLAVE_UNIT;
+static uint16_t listen_port = CONFIG_MB_TCP_SLAVE_PORT;
 static bool slave_enabled;
 
 K_MUTEX_DEFINE(reg_lock);
@@ -418,7 +416,7 @@ int modbus_slave_start(uint8_t unit)
 static int cmd_mb_slave(const struct shell *sh, size_t argc, char **argv)
 {
 	if (argc >= 2 && strcmp(argv[1], "start") == 0) {
-		uint8_t u = MB_UNIT_DEFAULT;
+		uint8_t u = CONFIG_MB_TCP_SLAVE_UNIT;
 
 		if (argc >= 3) {
 			char *end;

@@ -27,7 +27,7 @@ static void dhcp_event_handler(struct net_mgmt_event_callback *cb,
                               &ipv4->unicast[0].ipv4.address.in_addr,
                               buf, sizeof(buf)));
 
-        int ret = modbus_slave_start(1);
+        int ret = modbus_slave_start(CONFIG_MB_TCP_SLAVE_UNIT);
 
         if (ret < 0) {
             LOG_ERR("Modbus slave start failed: %d", ret);
