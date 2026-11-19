@@ -5,6 +5,7 @@
 #include <zephyr/net/dhcpv4.h>
 #include <zephyr/usb/usb_device.h>
 #include <zephyr/drivers/uart.h>
+#include "modbus_tcp_slave.h"
 
 LOG_MODULE_REGISTER(main, LOG_LEVEL_INF);
 
@@ -25,6 +26,14 @@ static void dhcp_event_handler(struct net_mgmt_event_callback *cb,
                 net_addr_ntop(AF_INET,
                               &ipv4->unicast[0].ipv4.address.in_addr,
                               buf, sizeof(buf)));
+
+        int ret = modbus_slave_start(1);
+
+        if (ret < 0) {
+            LOG_ERR("Modbus slave start failed: %d", ret);
+        } else {
+            LOG_INF("Modbus TCP slave started (port 502 unit 1)");
+        }
     }
 }
 

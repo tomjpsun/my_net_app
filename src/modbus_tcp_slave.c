@@ -402,23 +402,39 @@ static void setup_hostname(void)
 	}
 }
 
+int modbus_slave_start(uint8_t unit)
+{
+	if (unit < 1 || unit > 247) {
+		return -EINVAL;
+	}
+	unit_id = unit;
+	setup_hostname();
+	k_mutex_lock(&state_lock, K_FOREVER);
+	slave_enabled = true;
+	k_mutex_unlock(&state_lock);
+	return 0;
+}
+
 static int cmd_mb_slave(const struct shell *sh, size_t argc, char **argv)
 {
 	if (argc >= 2 && strcmp(argv[1], "start") == 0) {
+		uint8_t u = MB_UNIT_DEFAULT;
+
 		if (argc >= 3) {
 			char *end;
-			unsigned long u = strtoul(argv[2], &end, 10);
+			unsigned long v = strtoul(argv[2], &end, 10);
 
-			if (*end != '\0' || u < 1 || u > 247) {
+			if (*end != '\0' || v < 1 || v > 247) {
 				shell_error(sh, "unit must be 1..247");
 				return -EINVAL;
 			}
-			unit_id = (uint8_t)u;
+			u = (uint8_t)v;
 		}
-		setup_hostname();
-		k_mutex_lock(&state_lock, K_FOREVER);
-		slave_enabled = true;
-		k_mutex_unlock(&state_lock);
+		int ret = modbus_slave_start(u);
+
+		if (ret < 0) {
+			return ret;
+		}
 		shell_print(sh, "Modbus TCP slave started on port %u unit %u",
 			    listen_port, unit_id);
 		return 0;
